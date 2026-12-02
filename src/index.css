@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-marine-50: #f0f9ff;
+  --color-marine-100: #e0f2fe;
+  --color-marine-200: #bae6fd;
+  --color-marine-600: #0284c7;
+  --color-marine-700: #0369a1;
+  --color-marine-800: #075985;
+  --color-marine-900: #0c4a6e;
+  --color-marine-950: #082f49;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Exchange rate horizontal ticker with hover pause and reduced-motion respect */
+@keyframes ticker-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.rates-ticker-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: ticker-scroll 42s linear infinite;
+}
+
+.rates-ticker:hover .rates-ticker-track,
+.rates-ticker:focus-within .rates-ticker-track {
+  animation-play-state: paused;
+}
+
+/* Compositor-only micro-animations (<= 200ms) */
+@keyframes mc-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mc-scale-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-mc-fade {
+  animation: mc-fade-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-mc-scale {
+  animation: mc-scale-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rates-ticker-track,
+  .animate-mc-fade,
+  .animate-mc-scale {
+    animation: none !important;
+  }
+}
